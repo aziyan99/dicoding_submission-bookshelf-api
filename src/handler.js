@@ -1,6 +1,22 @@
 const { nanoid } = require('nanoid');
 const books = require('./books');
 
+/**
+ * Add a new book.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} req.body - The body of the request.
+ * @param {string} req.body.name - The name of the book.
+ * @param {number} req.body.year - The year the book was published.
+ * @param {string} req.body.author - The author of the book.
+ * @param {string} req.body.summary - A summary of the book.
+ * @param {string} req.body.publisher - The publisher of the book.
+ * @param {number} req.body.pageCount - The total number of pages in the book.
+ * @param {number} req.body.readPage - The number of pages read so far.
+ * @param {boolean} req.body.reading - Whether the book is currently being read.
+ * @param {Object} res - The response object.
+ * @returns {Object} The JSON response indicating success or failure.
+ */
 const addBookHandler = (req, res) => {
   const {
     name, year, author, summary, publisher, pageCount, readPage, reading,
@@ -54,13 +70,23 @@ const addBookHandler = (req, res) => {
     });
   }
 
-  // This part is technically unreachable with in-memory array push, but good for completeness fallback
   return res.status(500).json({
     status: 'error',
     message: 'Buku gagal ditambahkan',
   });
 };
 
+/**
+ * Get all books and filter by name, reading status, and finished status.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} req.query - The query string parameters.
+ * @param {string} [req.query.name] - Filter books by name (case-insensitive).
+ * @param {string} [req.query.reading] - Filter books by reading status ('0' or '1').
+ * @param {string} [req.query.finished] - Filter books by finished status ('0' or '1').
+ * @param {Object} res - The response object.
+ * @returns {Object} The JSON response containing the list of books.
+ */
 const getAllBooksHandler = (req, res) => {
   const { name, reading, finished } = req.query;
 
@@ -98,6 +124,15 @@ const getAllBooksHandler = (req, res) => {
   });
 };
 
+/**
+ * Get a specific book by its ID.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} req.params - The route parameters.
+ * @param {string} req.params.bookId - The ID of the book to retrieve.
+ * @param {Object} res - The response object.
+ * @returns {Object} The JSON response containing the book details or an error message.
+ */
 const getBookByIdHandler = (req, res) => {
   const { bookId } = req.params;
 
@@ -118,6 +153,24 @@ const getBookByIdHandler = (req, res) => {
   });
 };
 
+/**
+ * Update a book by its ID.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} req.params - The route parameters.
+ * @param {string} req.params.bookId - The ID of the book to update.
+ * @param {Object} req.body - The body of the request containing updated book details.
+ * @param {string} req.body.name - The new name of the book.
+ * @param {number} req.body.year - The new year the book was published.
+ * @param {string} req.body.author - The new author of the book.
+ * @param {string} req.body.summary - A new summary of the book.
+ * @param {string} req.body.publisher - The new publisher of the book.
+ * @param {number} req.body.pageCount - The new total number of pages in the book.
+ * @param {number} req.body.readPage - The new number of pages read so far.
+ * @param {boolean} req.body.reading - Whether the book is currently being read.
+ * @param {Object} res - The response object.
+ * @returns {Object} The JSON response indicating success or failure.
+ */
 const editBookByIdHandler = (req, res) => {
   const { bookId } = req.params;
   const {
@@ -167,6 +220,15 @@ const editBookByIdHandler = (req, res) => {
   });
 };
 
+/**
+ * Delete a book by its ID.
+ *
+ * @param {Object} req - The request object.
+ * @param {Object} req.params - The route parameters.
+ * @param {string} req.params.bookId - The ID of the book to delete.
+ * @param {Object} res - The response object.
+ * @returns {Object} The JSON response indicating success or failure.
+ */
 const deleteBookByIdHandler = (req, res) => {
   const { bookId } = req.params;
 
